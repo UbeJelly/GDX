@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://wx5wokrqyvxf"]
+
+[ext_resource type="Script" uid="uid://do3jkh7lr24nf" path="res://Main.gd" id="1_r0du0"]
+[ext_resource type="PackedScene" uid="uid://dqgyo8jtor263" path="res://Scenes/ListButton.tscn" id="2_uu6xs"]
+[ext_resource type="AudioStream" uid="uid://cc5cbxp3551xn" path="res://Assets/Audio/disc-scratch.wav" id="2_wkp8b"]
+[ext_resource type="Script" uid="uid://by4rgphd2d60q" path="res://Scripts/Disc.gd" id="4_fos0i"]
+[ext_resource type="Texture2D" uid="uid://ujgfvw2bq3iw" path="res://Assets/Images/vinyl.png" id="5_3dxm6"]
+[ext_resource type="Texture2D" uid="uid://cs3jvr18m3g8i" path="res://Assets/Images/cover_mask.png" id="7_lgr22"]
+[ext_resource type="PackedScene" uid="uid://dixkopl3bp64r" path="res://Scenes/PlayButton.tscn" id="8_03owx"]
+[ext_resource type="PackedScene" uid="uid://dbw340jlps106" path="res://Scenes/ShuffleButton.tscn" id="9_wkp8b"]
+[ext_resource type="PackedScene" uid="uid://um61gqd0l27o" path="res://Scenes/LoopButton.tscn" id="10_wkp8b"]
+[ext_resource type="Script" uid="uid://c5ehppy63vqh5" path="res://addons/carousel_container/v_circular_container.gd" id="11_5vvyt"]
+
+[node name="Main" type="Node" unique_id=1535239195]
+script = ExtResource("1_r0du0")
+
+[node name="Player" type="AudioStreamPlayer" parent="." unique_id=1682829185]
+
+[node name="SFX" type="AudioStreamPlayer" parent="." unique_id=1938961955]
+stream = ExtResource("2_wkp8b")
+pitch_scale = 2.0
+
+[node name="List" type="Container" parent="." unique_id=1389529168]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -293.0
+offset_top = -20.0
+offset_right = -253.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("11_5vvyt")
+opacity_strength = 0.4
+rotation_strength = -3.234220411419854e-06
+metadata/_custom_type_script = "uid://c5ehppy63vqh5"
+
+[node name="ListButton" parent="List" unique_id=1597962079 instance=ExtResource("2_uu6xs")]
+z_index = 5
+layout_mode = 2
+
+[node name="ListButton2" parent="List" unique_id=2071583116 instance=ExtResource("2_uu6xs")]
+modulate = Color(1, 1, 1, 0.6000043)
+z_index = 3
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 2
+
+[node name="ListButton3" parent="List" unique_id=612682699 instance=ExtResource("2_uu6xs")]
+modulate = Color(1, 1, 1, 0.20000859)
+z_index = 2
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 2
+
+[node name="ListButton4" parent="List" unique_id=907087974 instance=ExtResource("2_uu6xs")]
+modulate = Color(1, 1, 1, 0.6000043)
+z_index = 3
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 2
+
+[node name="Disc" type="Control" parent="." unique_id=569603772]
+layout_mode = 3
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+grow_vertical = 2
+script = ExtResource("4_fos0i")
+
+[node name="Vinyl" type="TextureRect" parent="Disc" unique_id=591967576]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -217.0
+offset_top = -428.0
+offset_right = 639.0
+offset_bottom = 428.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(428, 428)
+texture = ExtResource("5_3dxm6")
+
+[node name="Mask" type="TextureRect" parent="Disc/Vinyl" unique_id=2057767994]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -250.0
+offset_right = 250.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(250, 250)
+texture = ExtResource("7_lgr22")
+
+[node name="Cover" type="TextureRect" parent="Disc/Vinyl/Mask" unique_id=502738830]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayButton" parent="." unique_id=272535869 instance=ExtResource("8_03owx")]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -309.0
+offset_top = -131.0
+offset_right = -213.0
+offset_bottom = -35.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="ShuffleButton" parent="." unique_id=357248761 instance=ExtResource("9_wkp8b")]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -107.0
+offset_right = -142.0
+offset_bottom = -59.0
+grow_horizontal = 0
+grow_vertical = 0
+button_pressed = false
+
+[node name="LoopButton" parent="." unique_id=2102366555 instance=ExtResource("10_wkp8b")]
+offset_left = -380.0
+offset_right = -332.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1088731803]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="finished" from="Player" to="." method="_on_music_finished"]
+[connection signal="toggled" from="PlayButton" to="." method="_on_Play_toggled"]
+[connection signal="toggled" from="ShuffleButton" to="." method="_on_Shuffle_toggled"]
+[connection signal="toggled" from="LoopButton" to="." method="_on_Loop_toggled"]

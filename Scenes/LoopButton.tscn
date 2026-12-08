@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://um61gqd0l27o"]
+
+[ext_resource type="Texture2D" uid="uid://d2v83roioqvbj" path="res://Assets/Images/loop.png" id="1_rpycw"]
+[ext_resource type="Texture2D" uid="uid://dfsgap4bgx8dv" path="res://Assets/Images/loop_1.png" id="2_wftno"]
+[ext_resource type="BitMap" uid="uid://bt1uayw30i4yr" path="res://Assets/Images/play_btn_mask.bmp" id="3_nmpmb"]
+[ext_resource type="Script" uid="uid://q4j7mxga3pdy" path="res://Scripts/PlaybackButton.gd" id="4_1mys5"]
+
+[node name="LoopButton" type="TextureButton" unique_id=2102366555]
+self_modulate = Color(0.9490196, 0.6156863, 0, 1)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -379.0
+offset_top = -107.0
+offset_right = -331.0
+offset_bottom = -59.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset = Vector2(24, 24)
+toggle_mode = true
+texture_normal = ExtResource("1_rpycw")
+texture_pressed = ExtResource("2_wftno")
+texture_click_mask = ExtResource("3_nmpmb")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("4_1mys5")

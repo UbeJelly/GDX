@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dqgyo8jtor263"]
+
+[ext_resource type="Texture2D" uid="uid://dvrfhinaqr48i" path="res://Assets/Images/button.png" id="1_0cpj1"]
+[ext_resource type="Script" uid="uid://c6tpbx8r0wwne" path="res://Scripts/ListButton.gd" id="2_lofl2"]
+[ext_resource type="Texture2D" uid="uid://m8m7uuh2cunl" path="res://Assets/Images/slider_bar.png" id="3_dky3x"]
+[ext_resource type="FontFile" uid="uid://7hk6ocqpfhwk" path="res://Assets/Fonts/Mister Firley.otf" id="4_5kbpt"]
+[ext_resource type="FontFile" uid="uid://cow6823hwm6sd" path="res://Assets/Fonts/ZeroCool.otf" id="5_cmgoa"]
+[ext_resource type="FontFile" uid="uid://f8sp21bmoxyw" path="res://Assets/Fonts/Massive Retaliation.otf" id="6_cprxf"]
+
+[sub_resource type="FontVariation" id="FontVariation_5bp0i"]
+fallbacks = Array[Font]([ExtResource("5_cmgoa")])
+base_font = ExtResource("4_5kbpt")
+
+[node name="ListButton" type="TextureButton" unique_id=1597962079]
+self_modulate = Color(0.95, 0.61749995, 0, 1)
+custom_minimum_size = Vector2(600, 150)
+pivot_offset = Vector2(300, 75)
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_visual_only = false
+texture_normal = ExtResource("1_0cpj1")
+stretch_mode = 0
+script = ExtResource("2_lofl2")
+
+[node name="Slider" type="TextureProgressBar" parent="." unique_id=870903590]
+visible = false
+layout_mode = 0
+offset_left = 12.0
+offset_top = 120.0
+offset_right = 593.0
+offset_bottom = 137.0
+max_value = 0.0
+nine_patch_stretch = true
+stretch_margin_left = 16
+texture_progress = ExtResource("3_dky3x")
+
+[node name="Scroll" type="ScrollContainer" parent="." unique_id=1965061753]
+custom_minimum_size = Vector2(510, 0)
+layout_mode = 0
+offset_left = 43.0
+offset_top = 61.0
+offset_right = 585.0
+offset_bottom = 134.0
+mouse_filter = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+
+[node name="Title" type="RichTextLabel" parent="Scroll" unique_id=1539456576]
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 0)
+offset_transform_visual_only = false
+mouse_filter = 2
+theme_override_fonts/normal_font = SubResource("FontVariation_5bp0i")
+theme_override_font_sizes/normal_font_size = 60
+bbcode_enabled = true
+text = "music title"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+shortcut_keys_enabled = false
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Artist" type="RichTextLabel" parent="." unique_id=227884169]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -59.0
+offset_top = -53.0
+offset_right = -19.0
+offset_bottom = -13.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("6_cprxf")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "artist"
+scroll_active = false
+autowrap_mode = 0
+shortcut_keys_enabled = false
+horizontal_alignment = 2
