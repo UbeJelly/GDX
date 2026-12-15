@@ -85,7 +85,7 @@ func _update_child_scale(child: Control, distance: float, delta: float) -> void:
 ## 更新子项的透明度效果
 func _update_child_opacity(child: Control, distance: float, delta: float) -> void:
 	var target_alpha = 1.0 - (opacity_strength * abs(distance))
-	target_alpha = clamp(target_alpha, 0.1, 1.0)
+	target_alpha = clamp(target_alpha, 0.0, 1.0)
 	if !is_equal_approx(child.modulate.a, target_alpha):
 		child.modulate.a = lerp(child.modulate.a, target_alpha, smoothing_speed * delta)
 

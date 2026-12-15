@@ -8,22 +8,49 @@ extends Node
 @export var jump_nth: int = 4
 
 var data : Array[Dictionary] = []
+var ok_formats: PackedStringArray = ["mp3"]
+var last_index: int = 0
 
-@onready var list: VCircularContainer = $List
-@onready var disc: Control = $Disc
 @onready var sfx: AudioStreamPlayer = $SFX
-@onready var cover: TextureRect = $Disc/Vinyl/Mask/Cover
 @onready var player: AudioStreamPlayer = $Player
+@onready var list: VCircularContainer = $UI/List
+@onready var disc: Control = $UI/Disc
+@onready var cover: TextureRect = $UI/Disc/Vinyl/Mask/Cover
 @onready var btn: PackedScene = preload("res://Scenes/ListButton.tscn")
 
 
 func _ready() -> void:
+	var error: Error = get_window().connect("files_dropped", Callable(self, "_on_files_dropped"))
+	if not error == OK:
+		printerr("ERROR: Connecting files_dropped signal failed.", error_string(error))
+	load_library(randi_range(0, data.size() - 1), false)
+
+
+func load_library(id: int, continued: bool) -> void:
 	list.clear_items()
+	data.clear()
 	load_files(files_path)
 	sort_list("reverse")
 	set_buttons()
-	list.selected_index = randi_range(0, data.size() - 1)
-	play_from_file(data[list.selected_index])
+	list.selected_index = id
+	last_index = id
+	if not continued == true:
+		list.selected_index = randi_range(0, data.size() - 1)
+		last_index = list.selected_index
+		play_from_file(data[list.selected_index])
+
+
+## Called when files are dropped on the window.
+## [param file_dir] is an array of file paths to drop on the window.
+func _on_files_dropped(file_dir: PackedStringArray) -> void:
+	for path in file_dir:
+		var file: String = path.get_file()
+		var directory := DirAccess.open(files_path)
+
+		if not directory == null and file.get_extension().to_lower() in ok_formats:
+			DirAccess.copy_absolute(path, files_path+"/"+file)
+
+	load_library(last_index, true)
 
 
 func _input(event: InputEvent) -> void:
