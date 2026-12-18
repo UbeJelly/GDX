@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://do3jkh7lr24nf" path="res://Main.gd" id="1_r0du0"]
 [ext_resource type="PackedScene" uid="uid://dqgyo8jtor263" path="res://Scenes/ListButton.tscn" id="2_uu6xs"]
 [ext_resource type="AudioStream" uid="uid://cc5cbxp3551xn" path="res://Assets/Audio/disc-scratch.wav" id="2_wkp8b"]
+[ext_resource type="Script" uid="uid://84va0h51vtc1" path="res://Visualizer.gd" id="3_20pc6"]
 [ext_resource type="Script" uid="uid://by4rgphd2d60q" path="res://Scripts/Disc.gd" id="4_fos0i"]
 [ext_resource type="Texture2D" uid="uid://c4d4yp663bj1p" path="res://Assets/Images/vinyl.png" id="5_3dxm6"]
 [ext_resource type="Texture2D" uid="uid://dfcdpsmwq1f" path="res://Assets/Images/cover_mask.png" id="7_lgr22"]
@@ -30,14 +31,13 @@ grow_vertical = 2
 
 [node name="List" type="Container" parent="UI" unique_id=1389529168]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 6
 anchor_left = 1.0
+anchor_top = 0.5
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 0.5
 offset_left = -293.0
-offset_top = 324.0
 offset_right = -293.0
-offset_bottom = -324.0
 grow_horizontal = 0
 grow_vertical = 2
 script = ExtResource("11_5vvyt")
@@ -121,7 +121,22 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Visualizer" type="Control" parent="UI/Disc/Vinyl" unique_id=1125517877 node_paths=PackedStringArray("audio_player", "container")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(428, 428)
+mouse_filter = 2
+script = ExtResource("3_20pc6")
+audio_player = NodePath("../../../../Player")
+container = NodePath("..")
+
 [node name="PlayButton" parent="UI" unique_id=272535869 instance=ExtResource("8_03owx")]
+z_index = 5
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -136,6 +151,7 @@ grow_horizontal = 0
 grow_vertical = 0
 
 [node name="ShuffleButton" parent="UI" unique_id=357248761 instance=ExtResource("9_wkp8b")]
+z_index = 5
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -151,6 +167,7 @@ grow_vertical = 0
 button_pressed = false
 
 [node name="LoopButton" parent="UI" unique_id=2102366555 instance=ExtResource("10_wkp8b")]
+z_index = 5
 layout_mode = 1
 offset_left = -380.0
 offset_right = -332.0

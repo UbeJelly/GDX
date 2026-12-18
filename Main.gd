@@ -1,5 +1,5 @@
 extends Node
-
+## version 0.3.0
 
 @export var files_path : String = OS.get_system_dir(OS.SYSTEM_DIR_MUSIC)
 @export var is_paused := false
@@ -13,6 +13,7 @@ var last_index: int = 0
 
 @onready var sfx: AudioStreamPlayer = $SFX
 @onready var player: AudioStreamPlayer = $Player
+@onready var visualizer: Control = %Visualizer
 @onready var list: VCircularContainer = $UI/List
 @onready var disc: Control = $UI/Disc
 @onready var cover: TextureRect = $UI/Disc/Vinyl/Mask/Cover
