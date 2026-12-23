@@ -11,9 +11,17 @@ config_version=5
 [application]
 
 config/name="GDX"
+config/description="Lite music player"
 run/main_scene="uid://wx5wokrqyvxf"
 config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/bg_color=Color(1, 1, 1, 1)
+boot_splash/stretch_mode=0
+boot_splash/image="uid://6gg8ygjmtqjp"
 config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://iyuynfdk2dqp"
 
 [display]
 

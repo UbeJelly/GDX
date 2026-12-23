@@ -5,11 +5,11 @@ extends Control
 @export var container: Control
 @export var shuffle = false
 
-var fft_size := 6000.0
-var sample_rate := 800
+@export var fft_size := 1000.0
+@export var sample_rate := 2000
+@export var max_amplitude = 1.5
 var frequencies = []
 var smoothed_frequencies = []
-var max_amplitude = 3
 var color_gradient := Gradient.new()
 
 @onready var spectrum = AudioServer.get_bus_effect_instance(AudioServer.get_bus_index("Master"), 0)
@@ -45,7 +45,7 @@ func _draw() -> void:
 	if frequencies.is_empty():
 		return
 
-	var approx_max_radius := 3.45
+	var approx_max_radius := 3.4425
 	var center = container.size / 2
 	var radius = container.size.x / approx_max_radius
 	var segments = frequencies.size()
